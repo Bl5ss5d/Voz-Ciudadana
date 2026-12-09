@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      VC_DEV_MODE: "1"
+      VC_SECRET: "local-only-secret-change-before-any-shared-use-123456"
+      VC_DB: /data/vozciudadana.db
+    volumes: ["vcdata:/data"]
+    restart: unless-stopped
+volumes:
+  vcdata:
